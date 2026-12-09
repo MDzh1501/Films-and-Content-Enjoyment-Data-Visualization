@@ -1,47 +1,61 @@
-TicketInstanceCreator ticketCreator; 
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-int x = 400;
-int y = 600;
+// int x = 400;
+// int y = 600;
+// ArrayList<String> food = new ArrayList<String>();
+// ArrayList<String> good = new ArrayList<String>();
+// ArrayList<String> bad = new ArrayList<String>();
+
+// MovieTicket ticket = new MovieTicket(
+//     x, y, 7,
+//     true,
+//     food, good, bad,
+//     "Movie", "", "Satire", "Music", "12/19"
+// );
+
+int indexKey = 0; // Start position - 0
+float xStart = 90;
+float yStart = 120;
 
 void setup() {
-    size(1710, 1000);
+    size(1500, 400);
     background(250);
+    loadTicketsFromCSV("data.csv");
 }
 
 void draw() {
-    // Old version of a "Wonder" eye emotion
-    fill(255);
-    stroke(1.25);
-    circle(x, y, 102);
-    fill(44, 130, 222);
-    strokeWeight(0.5);
-    circle(x, y, 90);
-    noStroke();
-    circle(x, y, 85);
-    fill(255);
-    strokeWeight(0.35);
-    circle(x + 10, y - 20, 9);
+    background(250); 
 
-    // New version using SCAMP
-    // Eye of "wonder"
-    fill(255);
-    stroke(0);        
-    strokeWeight(1.25);
-    circle(x, y, 102); // Main body
+    ArrayList<String> allKeys = new ArrayList<String>(ticketsByDate.keySet());
+    if (allKeys.size() == 0) 
+        return; // If csv row is empty
 
-    // Smaller blue circle
-    fill(44, 130, 222);
+    String takenKey = allKeys.get(indexKey);
+
+
+    fill(198);
     stroke(0);
-    strokeWeight(0.5); 
-    circle(x, y, 90);
+    strokeWeight(1.5);
+    rect(xStart - 50, yStart - 100, xStart + 250, yStart - 55);
 
-    // Black pupil (Adapted and Modified it, so it would be visible)
-    fill(20);              
     noStroke();
-    circle(x, y, 48);
+    fill(40);
+    textSize(20);
+    text("Date: " + takenKey + " (" + (indexKey + 1) + "/" + allKeys.size() + ") — press A / D", xStart, yStart - 60);
 
-    // Making a flash in the eye
-    fill(255);
-    noStroke(); // Substituted strokeWeight with noStroke
-    circle(x + 12, y - 16, 14);
+    ArrayList<Ticket> tickets = ticketsByDate.get(takenKey);
+    for (Ticket t : tickets) {
+        t.display();
+    }
+}
+
+void keyPressed() {
+  ArrayList<String> allKeys = new ArrayList<String>(ticketsByDate.keySet());
+  
+  if ((key == 'a' || key == 'A') && indexKey > 0) {
+    indexKey -= 1;
+  } else if ((key == 'd' || key == 'D') && indexKey < allKeys.size() - 1) {
+    indexKey += 1;
+  }
 }

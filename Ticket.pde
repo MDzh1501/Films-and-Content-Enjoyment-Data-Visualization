@@ -3,14 +3,15 @@ class Ticket {
     ArrayList<String> food = new ArrayList<String>();
     ArrayList<String> goodEmotions = new ArrayList<String>();
     ArrayList<String> badEmotions = new ArrayList<String>();
-    String type, secondaryType, genre, secondaryGenre, date;
+    String type, secondaryType, genre, secondaryGenre, date, title;
     float myRating, x, y;
 
     int FIG_WIDTH = 150;
     int FIG_HEIGHT = 80;
+    EmotionDrawer emotionMaker = new EmotionDrawer();
 
     Ticket(float x, float y, float myRating, boolean wasEating, ArrayList<String> food, ArrayList<String> badEmotions, ArrayList<String> goodEmotions,
-    String type, String secondaryType, String genre, String secondaryGenre, String date) {
+    String type, String secondaryType, String genre, String secondaryGenre, String date, String title) {
         this.x = x;
         this.y = y;
         this.myRating = constrain(myRating, 0, 10);
@@ -23,6 +24,7 @@ class Ticket {
         this.genre = genre;
         this.secondaryGenre = secondaryGenre;
         this.date = date;
+        this.title = title;
 
         if (isShort()) {
             FIG_WIDTH /= 2;
@@ -34,18 +36,43 @@ class Ticket {
         return secondaryType != null && secondaryType.trim().equalsIgnoreCase("short");
     }
 
+    float returnScale() {
+        float scale = secondaryType.trim().equalsIgnoreCase("short") ? 0.5 : 1;
+        return scale;
+    }
+
     // boolean hasType(String expectedType) {
     //     return type != null && type.trim().equalsIgnoreCase(expectedType);
     // }
 
     void display() {
-        stroke(1.5);
+        stroke(0);
+        strokeWeight(1.5);
         fill(colorToGenre(genre));
         rect(x, y, FIG_WIDTH, FIG_HEIGHT);
 
         noStroke();
         fill(colorToGenre(secondaryGenre));
         triangle(x + FIG_WIDTH, y + FIG_HEIGHT, x + FIG_WIDTH, y + FIG_HEIGHT / 2.0, x + FIG_WIDTH / 2.0, y + FIG_HEIGHT);
+
+        float s = returnScale();
+        float stepX = 42 * s;
+
+        // Drawing good emotions on the top of the rectangle
+        float goodX = x + 28 * s;
+        float goodY = y + 18 * s;
+        for (String emotion : goodEmotions) {
+            emotionMaker.makeEmotion(goodX, goodY, s, emotion);
+            goodX += stepX;
+        }
+
+        // Drawing bad emotions on the bottom of the rectangle
+        float badX = x + 28 * s;
+        float badY = (y + FIG_HEIGHT) - 18 * s;
+        for (String emotion : badEmotions) {
+            emotionMaker.makeEmotion(badX, badY, s, emotion);
+            badX += stepX;
+        }
     }
 
     String returnDate() {
@@ -55,8 +82,8 @@ class Ticket {
 
 class MovieTicket extends Ticket {
     MovieTicket(float x, float y, float myRating, boolean wasEating, ArrayList<String> food, ArrayList<String> badEmotions, ArrayList<String> goodEmotions,
-    String type, String secondaryType, String genre, String secondaryGenre, String date) {
-        super(x, y, myRating, wasEating, food, badEmotions, goodEmotions, type, secondaryType, genre, secondaryGenre, date);
+    String type, String secondaryType, String genre, String secondaryGenre, String date, String title) {
+        super(x, y, myRating, wasEating, food, badEmotions, goodEmotions, type, secondaryType, genre, secondaryGenre, date, title);
     }
 
     @Override
@@ -104,8 +131,8 @@ class MovieTicket extends Ticket {
 
 class AnimationTicket extends Ticket {
     AnimationTicket(float x, float y, float myRating, boolean wasEating, ArrayList<String> food, ArrayList<String> badEmotions, ArrayList<String> goodEmotions,
-    String type, String secondaryType, String genre, String secondaryGenre, String date) {
-        super(x, y, myRating, wasEating, food, badEmotions, goodEmotions, type, secondaryType, genre, secondaryGenre, date);
+    String type, String secondaryType, String genre, String secondaryGenre, String date, String title) {
+        super(x, y, myRating, wasEating, food, badEmotions, goodEmotions, type, secondaryType, genre, secondaryGenre, date, title);
     }
 
     @Override
@@ -149,8 +176,8 @@ class AnimationTicket extends Ticket {
 
 class TVShowTicket extends Ticket {
     TVShowTicket(float x, float y, float myRating, boolean wasEating, ArrayList<String> food, ArrayList<String> badEmotions, ArrayList<String> goodEmotions,
-    String type, String secondaryType, String genre, String secondaryGenre, String date) {
-        super(x, y, myRating, wasEating, food, badEmotions, goodEmotions, type, secondaryType, genre, secondaryGenre, date);
+    String type, String secondaryType, String genre, String secondaryGenre, String date, String title) {
+        super(x, y, myRating, wasEating, food, badEmotions, goodEmotions, type, secondaryType, genre, secondaryGenre, date, title);
     }
 
     @Override

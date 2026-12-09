@@ -1,8 +1,4 @@
 color colorToGenre(String genre) {
-    if (genre == null) {
-        return color(224, 224, 224); // Light-Grey for missing genres
-    }
-
     switch (genre.trim().toLowerCase()) {
         case "drama":
             return color(244, 143, 177); // Pink 
